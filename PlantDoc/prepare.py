@@ -83,6 +83,9 @@ def prepare(archive, dest):
                 seen[key] = source + "/" + name
                 if im.size != (int(rows[0]["width"]), int(rows[0]["height"])):
                     stats["rescaled"].append([source, name, im.size])
+                for row in rows:
+                    if min(int(row["width"]), int(row["height"])) <= 0:
+                        row.update(width=im.width, height=im.height)
                 boxes = sorted(set(convert(r, classes) for r in rows))
                 if source == "train":
                     ids[key] = {b[0] for b in boxes}
