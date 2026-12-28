@@ -1,0 +1,30 @@
+class,train_boxes,test_boxes
+Apple Scab Leaf,158,13
+Apple leaf,237,10
+Apple rust leaf,168,11
+Bell_pepper leaf,312,11
+Bell_pepper leaf spot,249,15
+Blueberry leaf,827,22
+Cherry leaf,221,19
+Corn Gray leaf spot,75,4
+Corn leaf blight,360,12
+Corn rust leaf,117,10
+Peach leaf,610,10
+Potato leaf,11,0
+Potato leaf early blight,316,17
+Potato leaf late blight,240,10
+Raspberry leaf,539,17
+Soyabean leaf,246,20
+Squash Powdery mildew leaf,251,6
+Strawberry leaf,462,30
+Tomato Early blight leaf,195,19
+Tomato Septoria leaf spot,412,24
+Tomato leaf,369,27
+Tomato leaf bacterial spot,266,14
+Tomato leaf late blight,207,14
+Tomato leaf mosaic virus,225,36
+Tomato leaf yellow virus,787,42
+Tomato mold leaf,277,16
+Tomato two spotted spider mites leaf,2,0
+grape leaf,205,15
+grape leaf black rot,125,8

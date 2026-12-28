@@ -1,0 +1,32 @@
+name: PlantDoc integration check
+on:
+  pull_request:
+    paths: ['PlantDoc/**', '.github/workflows/plantdoc-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: PlantDoc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          python -m unittest -v
+          python prepare.py
+          python run.py smoke --device cpu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plantdoc-smoke
+          path: |
+            PlantDoc/data/audit.json
+            PlantDoc/runs/smoke/results.csv
+            PlantDoc/runs/smoke/*.jpg
