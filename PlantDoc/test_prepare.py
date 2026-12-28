@@ -36,10 +36,12 @@ class Tests(unittest.TestCase):
                         Image.new("RGB", (10, 10), (i*20, 0, 0)).save(buf, "PNG")
                         name = f"leaf,?{i}.png"
                         z.writestr(f"repo/{split.upper()}/{name}", buf.getvalue())
-                        csv += f'"{name}",10,10,leaf,1,1,10,10\n'
+                        size = 0 if i == 1 else 10
+                        csv += f'"{name}",{size},{size},leaf,1,1,10,10\n'
                     z.writestr(f"repo/{split}_labels.csv", csv)
             prepare(root/"input.zip", out)
             audit = json.loads((out/"audit.json").read_text())
+            self.assertEqual(len(audit["rescaled"]), 1)
             self.assertEqual(len(audit["excluded"]), 1)
             self.assertEqual(audit["counts"]["train"]["images"], 8)
             self.assertEqual(len(list(out.glob("labels/*/*.txt"))), 11)
