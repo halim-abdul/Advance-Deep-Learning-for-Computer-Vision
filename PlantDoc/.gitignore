@@ -1,0 +1,10 @@
+data*/
+*.partial/
+*.zip
+*.download
+*.pt
+runs/
+__pycache__/
+.venv/
+.ipynb_checkpoints/
+*_labels.csv
