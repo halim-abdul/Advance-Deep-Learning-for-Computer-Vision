@@ -51,6 +51,9 @@ def main():
     config = json.loads(args.data.read_text())
     if list(model.names.values()) != config["names"]:
         parser.error("Checkpoint and dataset labels differ")
+    output = root/(args.name+"-test")
+    if output.exists():
+        parser.error("Test output already exists. Choose another --name and specify --weights.")
     metrics = model.val(data=str(args.data.resolve()), split="test", plots=True,
                         batch=args.batch, name=args.name+"-test", **common)
     box = metrics.box
@@ -59,7 +62,7 @@ def main():
     for i, label in enumerate(box.ap_class_index):
         report["per_class"][model.names[int(label)]] = dict(
             zip(["precision", "recall", "AP50", "AP50_95"], map(float, box.class_result(i))))
-    target = Path(metrics.save_dir)/"metrics.json"
+    target = output/"metrics.json"
     target.write_text(json.dumps(report, indent=2))
     print(target)
 
