@@ -1,8 +1,8 @@
 name: PlantDoc integration check
 on:
-  push:
-    branches: [plantdoc-detection]
-    paths: ['PlantDoc/run.py']
+  pull_request:
+    paths: ['PlantDoc/**', '.github/workflows/plantdoc-check.yml']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
